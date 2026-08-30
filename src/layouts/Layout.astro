@@ -1,0 +1,103 @@
+---
+import "../styles/global.css";
+import Atmosphere from "../components/Atmosphere.astro";
+import Nav from "../components/Nav.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Hanif M. Z. Sutisna — AI/ML × Software Engineering",
+  description = "Portfolio of Hanif Muhammad Zhafran Sutisna: computer vision, NLP and Arabic OCR research paired with practical software engineering.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Hanif Muhammad Zhafran Sutisna" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+  </head>
+  <body>
+    <Atmosphere />
+    <Nav />
+    <slot />
+    <script>
+      // Reveal-on-scroll (IntersectionObserver) — vanilla port dari Reveal.tsx
+      const revealEls = document.querySelectorAll("[data-reveal]");
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) {
+              (e.target as HTMLElement).dataset.visible = "true";
+              io.unobserve(e.target);
+            }
+          }
+        },
+        { rootMargin: "-8% 0px -8% 0px" }
+      );
+      revealEls.forEach((el) => io.observe(el));
+
+      // Nav active-section highlight (port dari Nav.tsx)
+      const navLinks = document.querySelectorAll<HTMLAnchorElement>("a[data-navlink]");
+      const sections = ["work", "about", "contact"]
+        .map((id) => document.getElementById(id))
+        .filter((el): el is HTMLElement => el !== null);
+      const setActive = (id: string) => {
+        navLinks.forEach((a) => {
+          const on = a.dataset.navlink === id;
+          a.dataset.on = String(on);
+          if (on) a.setAttribute("aria-current", "true");
+          else a.removeAttribute("aria-current");
+        });
+      };
+      const navObserver = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
+        },
+        { rootMargin: "-45% 0px -50% 0px" }
+      );
+      sections.forEach((s) => navObserver.observe(s));
+
+      // Nav scrolled state
+      const header = document.querySelector("header[data-sitenav]");
+      const onScroll = () => {
+        if (!header) return;
+        if (window.scrollY > 24) header.dataset.scrolled = "true";
+        else delete header.dataset.scrolled;
+      };
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+
+      // LAB NOTES toggles (port dari Work.tsx)
+      document.querySelectorAll<HTMLButtonElement>("button[data-notes-toggle]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const panel = document.getElementById(btn.dataset.notesToggle!);
+          if (!panel) return;
+          const open = panel.hidden;
+          panel.hidden = !open;
+          btn.setAttribute("aria-expanded", String(open));
+          const label = btn.querySelector("[data-notes-label]");
+          if (label) label.textContent = open ? "HIDE LAB NOTES" : "LAB NOTES";
+          const arrow = btn.querySelector("[data-notes-arrow]");
+          if (arrow) (arrow as HTMLElement).style.transform = open ? "rotate(90deg)" : "none";
+        });
+      });
+    </script>
+  </body>
+</html>

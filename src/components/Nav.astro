@@ -1,0 +1,50 @@
+---
+import { profile } from "../data/portfolio";
+
+const items = [
+  { id: "work", label: "WORK" },
+  { id: "about", label: "ABOUT" },
+  { id: "contact", label: "CONTACT" },
+];
+---
+
+<header
+  data-sitenav
+  class="sticky top-0 z-50 border-b border-transparent transition-colors duration-300 data-[scrolled=true]:border-border data-[scrolled=true]:bg-background/85 data-[scrolled=true]:backdrop-blur-md"
+>
+  <nav
+    aria-label="Primary"
+    class="shell flex items-center justify-between gap-4 px-5 py-3.5 sm:px-8 lg:px-10"
+  >
+    <a href="#top" class="group flex items-center gap-3">
+      <span
+        class="flex h-6 w-6 items-center justify-center border border-border-hover text-primary"
+        aria-hidden="true"
+      >
+        <span class="h-1.5 w-1.5 bg-primary"></span>
+      </span>
+      <span class="label-mono text-muted-foreground transition-colors group-hover:text-foreground">
+        {profile.shortName}
+      </span>
+    </a>
+
+    <div class="flex items-center gap-1">
+      {
+        items.map((it) => (
+          <a
+            href={`#${it.id}`}
+            data-navlink={it.id}
+            data-on="false"
+            class="relative px-2.5 py-1.5 label-mono text-faint transition-colors hover:text-foreground data-[on=true]:text-foreground"
+          >
+            {it.label}
+            <span
+              aria-hidden="true"
+              class="absolute inset-x-2.5 -bottom-0.5 h-px origin-left scale-x-0 bg-primary transition-transform duration-300 data-[on=true]:scale-x-100"
+            />
+          </a>
+        ))
+      }
+    </div>
+  </nav>
+</header>

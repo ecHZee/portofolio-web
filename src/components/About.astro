@@ -1,0 +1,95 @@
+---
+import { Image } from "astro:assets";
+import { about, profile } from "../data/portfolio";
+---
+
+<section id="about" class="relative overflow-hidden border-t border-border bg-surface/30">
+  <div class="grid-field pointer-events-none absolute inset-0 opacity-70" aria-hidden="true"></div>
+
+  <div class="shell relative px-5 py-20 sm:px-8 lg:px-10">
+    <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] lg:gap-16">
+      <div data-reveal class="reveal">
+        <span class="eyebrow">{about.eyebrow}</span>
+        <h2 class="font-display mt-2 text-[clamp(1.6rem,3.6vw,2.2rem)] font-semibold tracking-[-0.025em] text-foreground">
+          {about.title}
+        </h2>
+        <div class="mt-6 space-y-4 border-l border-border pl-5">
+          {
+            about.paragraphs.map((p) => (
+              <p class="max-w-[58ch] leading-relaxed text-muted-foreground">{p}</p>
+            ))
+          }
+        </div>
+
+        <div class="mt-8 border border-border bg-surface p-4">
+          <div class="label-mono text-[10px] text-primary">{about.teaching.label}</div>
+          <ul class="mt-3 flex flex-wrap gap-1.5">
+            {
+              about.teaching.subjects.map((s) => (
+                <li class="label-mono border border-border bg-surface-2 px-2 py-1 text-[10px] text-muted-foreground">
+                  {s}
+                </li>
+              ))
+            }
+          </ul>
+          <p class="mt-3 text-sm leading-relaxed text-faint">
+            Supporting coursework and lab sessions across these subjects.
+          </p>
+        </div>
+
+        <p
+          class="mt-8 max-w-[52ch] border-l pl-5 text-sm leading-relaxed text-faint"
+          style="border-color: var(--accent-line)"
+        >
+          The through-line: taking AI/ML experimentation and giving it a shape someone can actually use.
+        </p>
+      </div>
+
+      <div data-reveal class="reveal" style="transition-delay: 90ms">
+        <figure class="border border-border bg-surface p-2 lg:sticky lg:top-24">
+          <div class="relative overflow-hidden border border-border bg-background">
+            <Image
+              src={profile.portraitAlt}
+              alt={`${profile.name}, seated portrait`}
+              loading="lazy"
+              widths={[420, 560]}
+              sizes="(min-width: 1024px) 420px, 90vw"
+              class="aspect-[4/5] w-full object-cover object-[50%_20%] contrast-[1.06] grayscale-[40%]"
+            />
+            <div class="grid-field pointer-events-none absolute inset-0 opacity-25 mix-blend-overlay" aria-hidden="true"></div>
+          </div>
+          <figcaption class="label-mono mt-2 flex items-center justify-between text-[10px] text-faint">
+            <span>FIELD NOTE / 02</span>
+            <span class="text-primary">GUNADARMA</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div data-reveal class="reveal mt-16 border-t border-border pt-8" style="transition-delay: 60ms">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="eyebrow">TECHNICAL DOMAINS</span>
+        <span class="h-px flex-1 bg-border" aria-hidden="true"></span>
+        <span class="label-mono text-[10px] text-faint">
+          {String(about.domains.length).padStart(2, "0")} AREAS
+        </span>
+      </div>
+
+      <ul class="mt-5 grid gap-x-12 border-t border-border sm:grid-cols-2">
+        {
+          about.domains.map(([k, v], i) => (
+            <li class="group flex items-baseline gap-4 border-b border-border py-3.5 transition-colors hover:bg-surface/60">
+              <span class="w-6 shrink-0 font-mono text-[10px] text-faint">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span class="label-mono w-[42%] shrink-0 text-[11px] text-foreground transition-colors group-hover:text-primary">
+                {k}
+              </span>
+              <span class="min-w-0 flex-1 text-sm leading-snug text-muted-foreground">{v}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

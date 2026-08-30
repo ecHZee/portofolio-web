@@ -1,0 +1,37 @@
+---
+import type { Project } from "../data/portfolio";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const [lead, ...rest] = project.metrics;
+---
+
+{
+  lead && (
+    <div class="mt-7">
+      <div class="tick-row mb-4 w-full" aria-hidden="true" />
+      <div class="flex flex-wrap items-end gap-x-10 gap-y-6">
+        <div>
+          <div class="font-display text-[clamp(2.1rem,5vw,3.1rem)] font-semibold leading-none tracking-[-0.03em] text-foreground">
+            {lead.value}
+          </div>
+          <div class="label-mono mt-2 text-[10px] text-primary">{lead.label}</div>
+          {lead.note && <div class="mt-1 text-[11px] text-faint">{lead.note}</div>}
+        </div>
+        {rest.length > 0 && (
+          <ul class="flex flex-wrap gap-x-8 gap-y-4 border-l border-border pl-6">
+            {rest.map((m) => (
+              <li>
+                <div class="font-mono text-lg leading-none text-foreground">{m.value}</div>
+                <div class="label-mono mt-1.5 text-[10px] text-muted-foreground">{m.label}</div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </div>
+  )
+}

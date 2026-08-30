@@ -1,0 +1,78 @@
+---
+import { contact, profile } from "../data/portfolio";
+
+const statusRows: Array<[string, string]> = [
+  ["STATUS", "Fresh graduate"],
+  ["INSTITUTION", "Gunadarma University"],
+  ["PROGRAM", "Informatics Engineering"],
+  ["FOCUS", "AI/ML × Software"],
+];
+---
+
+<footer id="contact" class="grain-field relative overflow-hidden border-t border-border">
+  <div class="ambient-glow pointer-events-none absolute -bottom-56 left-[-8%] h-[440px] w-[440px]" aria-hidden="true"></div>
+
+  <div class="shell relative px-5 py-20 sm:px-8 lg:px-10">
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,480px)] lg:gap-16">
+      <div data-reveal class="reveal">
+        <span class="eyebrow">LOG / 003</span>
+        <h2 class="font-display mt-3 max-w-[20ch] text-[clamp(1.9rem,4.4vw,2.8rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground">
+          Open to software &amp; AI engineering roles.
+        </h2>
+        <p class="mt-5 max-w-[46ch] text-sm leading-relaxed text-muted-foreground">
+          Fresh graduate focused on computer vision, NLP and OCR work that ships as usable software.
+          Open to collaboration, research assistance, and engineering roles.
+        </p>
+
+        <dl class="mt-8 grid max-w-[420px] grid-cols-2 gap-px border border-border bg-border">
+          {
+            statusRows.map(([k, v]) => (
+              <div class="bg-surface px-3 py-3">
+                <dt class="label-mono text-[10px] text-primary">{k}</dt>
+                <dd class="mt-1 text-sm text-muted-foreground">{v}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+
+      <div data-reveal class="reveal" style="transition-delay: 80ms">
+        <div class="flex items-center gap-3">
+          <span class="eyebrow">CHANNELS</span>
+          <span class="h-px flex-1 bg-border" aria-hidden="true"></span>
+          <span class="label-mono text-[10px] text-faint">{String(contact.length).padStart(2, "0")}</span>
+        </div>
+        <ul class="mt-4 divide-y divide-border border-y border-border">
+          {
+            contact.map((c) => (
+              <li>
+                <a
+                  href={c.href}
+                  target={c.href.startsWith("http") ? "_blank" : undefined}
+                  rel={c.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                  class="group flex items-center justify-between gap-4 py-4 transition-colors hover:bg-surface/60"
+                >
+                  <span class="label-mono text-[11px] text-muted-foreground transition-colors group-hover:text-primary">
+                    {c.label}
+                  </span>
+                  <span
+                    class="mx-4 hidden h-px flex-1 origin-left scale-x-0 bg-border transition-transform duration-500 group-hover:scale-x-100 sm:block"
+                    aria-hidden="true"
+                  />
+                  <span class="font-mono text-xs text-faint transition-transform duration-300 group-hover:translate-x-1 group-hover:text-foreground">
+                    →
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-14 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6">
+      <span class="label-mono text-[10px] text-faint">{profile.name}</span>
+      <span class="label-mono text-[10px] text-faint">RESEARCH × ENGINEERING</span>
+    </div>
+  </div>
+</footer>
