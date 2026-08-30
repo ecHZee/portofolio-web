@@ -7,7 +7,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6?logo=typescript)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-**Live demo:** [portofolio-web.vercel.app](https://portofolio-web.vercel.app) *(Vercel)*
+**Live demo:** [portofolio-web.vercel.app](https://hanzha-portfolio.vercel.app) *(Vercel)*
 
 ---
 
